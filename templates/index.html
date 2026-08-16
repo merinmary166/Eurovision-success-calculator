@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Eurovision Success Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background-color: white;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            margin-top: 0;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        input,
+        select {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            background-color: #333;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #555;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e8f5e9;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .error {
+            background-color: #ffebee;
+            color: #c62828;
+        }
+
+        .voting-form {
+            max-width: 500px;
+        }
+
+        hr {
+            margin: 40px 0;
+            border: none;
+            border-top: 1px solid #ddd;
+        }
+
+        @media (max-width: 700px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    
+
+    <h1>Eurovision Success Calculator</h1>
+
+    <p class="description">
+        Enter the song characteristics to predict the expected
+        Eurovision points.
+    </p>
+
+
+   
+
+    <div class="card">
+
+        <h2>Song Success Prediction</h2>
+
+        <form action="/predict" method="POST">
+
+            <div class="form-grid">
+
+                <!-- Year -->
+                <div class="form-group">
+                    <label for="Year">Year</label>
+
+                    <input
+                        type="number"
+                        id="Year"
+                        name="Year"
+                        value="2026"
+                        required>
+                </div>
+
+
+                <!-- Artist Gender -->
+                <div class="form-group">
+                    <label for="Artist.gender">
+                        Artist Gender
+                    </label>
+
+                    <select
+                        id="Artist.gender"
+                        name="Artist.gender"
+                        required>
+
+                        <option value="Female">
+                            Female
+                        </option>
+
+                        <option value="Male">
+                            Male
+                        </option>
+
+                        <option value="Both">
+                            Both
+                        </option>
+
+                    </select>
+                </div>
+
+
+                <!-- Group / Solo -->
+                <div class="form-group">
+                    <label for="Group.Solo">
+                        Artist Type
+                    </label>
+
+                    <select
+                        id="Group.Solo"
+                        name="Group.Solo"
+                        required>
+
+                        <option value="Solo">
+                            Solo
+                        </option>
+
+                        <option value="Group">
+                            Group
+                        </option>
+
+                    </select>
+                </div>
+
+
+                <!-- Song in English -->
+                <div class="form-group">
+                    <label for="Song.In.English">
+                        Song in English
+                    </label>
+
+                    <select
+                        id="Song.In.English"
+                        name="Song.In.English"
+                        required>
+
+                        <option value="1">
+                            Yes
+                        </option>
+
+                        <option value="0">
+                            No
+                        </option>
+
+                    </select>
+                </div>
+
+
+                <!-- Song Quality -->
+                <div class="form-group">
+                    <label for="Song.Quality">
+                        Song Quality
+                    </label>
+
+                    <input
+                        type="number"
+                        step="any"
+                        id="Song.Quality"
+                        name="Song.Quality"
+                        placeholder="Example: 1.2"
+                        required>
+                </div>
+
+
+                <!-- Energy -->
+                <div class="form-group">
+                    <label for="energy">
+                        Energy
+                    </label>
+
+                    <input
+                        type="number"
+                        step="any"
+                        min="0"
+                        max="1"
+                        id="energy"
+                        name="energy"
+                        placeholder="0 - 1"
+                        required>
+                </div>
+
+
+                <!-- Duration -->
+                <div class="form-group">
+                    <label for="duration">
+                        Duration (seconds)
+                    </label>
+
+                    <input
+                        type="number"
+                        step="any"
+                        id="duration"
+                        name="duration"
+                        placeholder="Example: 200"
+                        required>
+                </div>
+
+
+                <!-- Acousticness -->
+                <div class="form-group">
+                    <label for="acousticness">
+                        Acousticness
+                    </label>
+
+                    <input
+                        type="number"
+                        step="any"
+                        min="0"
+                        max="1"
+                        id="acousticness"
+                        name="acousticness"
+                        placeholder="0 - 1"
+                        required>
+                </div>
+
+
+                <!-- Danceability -->
+                <div class="form-group">
+                    <label for="danceability">
+                        Danceability
+                    </label>
+
+                    <input
+                        type="number"
+                        step="any"
+                        min="0"
+                        max="1"
+                        id="danceability"
+                        name="danceability"
+                        placeholder="0 - 1"
+                        required>
+                </div>
+
+
+                <!-- Tempo -->
+                <div class="form-group">
+                    <label for="tempo">
+                        Tempo (BPM)
+                    </label>
+
+                    <input
+                        type="number"
+                        step="any"
+                        id="tempo"
+                        name="tempo"
+                        placeholder="Example: 120"
+                        required>
+                </div>
+
+
+                <!-- Speechiness -->
+                <div class="form-group">
+                    <label for="speechiness">
+                        Speechiness
+                    </label>
+
+                    <input
+                        type="number"
+                        step="any"
+                        min="0"
+                        max="1"
+                        id="speechiness"
+                        name="speechiness"
+                        placeholder="0 - 1"
+                        required>
+                </div>
+
+
+                <!-- Key -->
+                <div class="form-group">
+                    <label for="key">
+                        Key
+                    </label>
+
+                    <input
+                        type="number"
+                        step="any"
+                        min="0"
+                        max="11"
+                        id="key"
+                        name="key"
+                        placeholder="0 - 11"
+                        required>
+                </div>
+
+
+                <!-- Liveness -->
+                <div class="form-group">
+                    <label for="liveness">
+                        Liveness
+                    </label>
+
+                    <input
+                        type="number"
+                        step="any"
+                        min="0"
+                        max="1"
+                        id="liveness"
+                        name="liveness"
+                        placeholder="0 - 1"
+                        required>
+                </div>
+
+
+                <!-- Time Signature -->
+                <div class="form-group">
+                    <label for="time_signature">
+                        Time Signature
+                    </label>
+
+                    <input
+                        type="number"
+                        step="any"
+                        id="time_signature"
+                        name="time_signature"
+                        value="4"
+                        required>
+                </div>
+
+
+                <!-- Mode -->
+                <div class="form-group">
+                    <label for="mode">
+                        Mode
+                    </label>
+
+                    <select
+                        id="mode"
+                        name="mode"
+                        required>
+
+                        <option value="1">
+                            Major
+                        </option>
+
+                        <option value="0">
+                            Minor
+                        </option>
+
+                    </select>
+                </div>
+
+
+                <!-- Loudness -->
+                <div class="form-group">
+                    <label for="loudness">
+                        Loudness
+                    </label>
+
+                    <input
+                        type="number"
+                        step="any"
+                        id="loudness"
+                        name="loudness"
+                        placeholder="Example: -5"
+                        required>
+                </div>
+
+
+                <!-- Valence -->
+                <div class="form-group">
+                    <label for="valence">
+                        Valence
+                    </label>
+
+                    <input
+                        type="number"
+                        step="any"
+                        min="0"
+                        max="1"
+                        id="valence"
+                        name="valence"
+                        placeholder="0 - 1"
+                        required>
+                </div>
+
+
+                <!-- Happiness -->
+                <div class="form-group">
+                    <label for="Happiness">
+                        Happiness
+                    </label>
+
+                    <input
+                        type="number"
+                        step="any"
+                        id="Happiness"
+                        name="Happiness"
+                        placeholder="Example: 6"
+                        required>
+                </div>
+
+            </div>
+
+
+            <!-- Prediction Button -->
+
+            <button type="submit">
+                Predict Eurovision Points
+            </button>
+
+        </form>
+
+
+       
+
+        {% if prediction_text %}
+
+        <div class="result">
+
+            {{ prediction_text }}
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+
+    
+    <!-- HISTORICAL VOTING FEATURE -->
+    
+
+    <div class="card">
+
+        <h2>Historical Voting Best Friend</h2>
+
+        <p>
+            Select a country 
+        </p>
+
+
+        <form
+            action="/voting_history"
+            method="POST"
+            class="voting-form">
+
+
+            <div class="form-group">
+
+                <label for="country">
+                    Select Country
+                </label>
+
+
+                <select
+                    name="country"
+                    id="country"
+                    required>
+
+                    <option value="">
+                        -- Select a Country --
+                    </option>
+
+
+                    {% for country in countries %}
+
+                    <option value="{{ country }}">
+                        {{ country }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <button type="submit">
+                Find Historical Best Friend
+            </button>
+
+        </form>
+
+
+       
+
+        {% if voting_result %}
+
+        <div class="result">
+
+            {{ voting_result }}
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
